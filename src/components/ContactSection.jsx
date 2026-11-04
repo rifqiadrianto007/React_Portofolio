@@ -125,9 +125,9 @@ export const ContactSection = () => {
                                 <div>
                                     <h4 className="font-medium"> Phone</h4>
                                     <a
-                                        href="tel:+6282332061664"
+                                        // href="tel:+6282332061664"
                                         className="text-muted-foreground hover:text-primary transition-colors">
-                                        +62 823-3206-1664
+                                        Email me for more information
                                     </a>
                                 </div>
                             </div>
