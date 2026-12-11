@@ -110,6 +110,13 @@
 .more p { margin-block: 4px 8px; color: var(--ds-text-secondary); }
 .more .ds-actions { gap: 4px 20px; }
 
+/* Experience */
+.award { display: flex; flex-direction: column; width: min(400px, 80vw); }
+.award__frame { display: grid; place-items: center; height: 300px; padding: 22px; border-radius: var(--ds-radius-card); background: var(--ds-fill); box-shadow: var(--ds-shadow-card); }
+.award__frame img { max-width: 100%; max-height: 256px; border-radius: 6px; box-shadow: 0 2px 10px rgb(0 0 0 / 0.14); }
+.award h3 { margin: 22px 8px 4px; }
+.award p { margin-inline: 8px; color: var(--ds-text-secondary); }
+
 @media (max-width: 1068px) {
   .pf-section { padding-block: 104px; }
   .about, .contact { grid-template-columns: 1fr; }
