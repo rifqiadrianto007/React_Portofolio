@@ -1,0 +1,152 @@
+/* Measured from apple.com on 2026-12-11. "inferred" marks values the site did not expose. */
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/inter-latin.woff2") format("woff2");
+  font-weight: 400 600;
+  font-display: swap;
+}
+
+:root {
+  /* Type. SF Pro is licensed for Apple platforms only, so other systems get Inter. */
+  --ds-font: -apple-system, "SF Pro Display", "SF Pro Text", "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --ds-fit: -0.018em; /* Inter sets wider than SF at display sizes */
+
+  --ds-type-page: 600 5rem/1.05 var(--ds-font);          --ds-track-page: -1.2px;
+  --ds-type-hero: 600 3.5rem/1.0714 var(--ds-font);      --ds-track-hero: -0.28px;
+  --ds-type-section: 600 3rem/1.0834 var(--ds-font);     --ds-track-section: -0.144px;
+  --ds-type-tile: 600 2.5rem/1.1 var(--ds-font);         --ds-track-tile: 0px;
+  --ds-type-hero-sub: 400 1.75rem/1.1428 var(--ds-font); --ds-track-hero-sub: 0.196px;
+  --ds-type-title: 600 1.75rem/1.1428 var(--ds-font);    --ds-track-title: 0.196px;
+  --ds-type-title-sm: 600 1.5rem/1.1667 var(--ds-font);  --ds-track-title-sm: 0.216px;
+  --ds-type-lead: 400 1.3125rem/1.1905 var(--ds-font);   --ds-track-lead: 0.231px;
+  --ds-type-body: 400 1.0625rem/1.4706 var(--ds-font);   --ds-track-body: -0.374px;
+  --ds-type-label: 600 1.0625rem/1.2353 var(--ds-font);  --ds-track-label: -0.374px;
+  --ds-type-caption: 400 0.875rem/1.4286 var(--ds-font); --ds-track-caption: -0.224px;
+  --ds-type-fine: 400 0.75rem/1.3333 var(--ds-font);     --ds-track-fine: -0.12px;
+
+  /* Color: surfaces */
+  --ds-fill: #ffffff;
+  --ds-fill-secondary: #fafafc;
+  --ds-fill-tertiary: #f5f5f7;
+  --ds-fill-control: #e8e8ed;
+  --ds-border: #d2d2d7;
+  --ds-border-control: #86868b;
+  /* Color: text */
+  --ds-text: #1d1d1f;
+  --ds-text-secondary: #6e6e73;
+  --ds-text-strong: #333336;
+  --ds-link: #0066cc;
+  --ds-warm: #b64400;
+  --ds-error: #e30000;
+  --ds-success: #008009;
+  /* Color: action */
+  --ds-blue: #0071e3;
+  --ds-blue-hover: #0076df;
+  --ds-blue-active: #006edb;
+  --ds-neutral: #1d1d1f;
+  --ds-neutral-hover: #272729;
+  --ds-neutral-active: #18181a;
+  --ds-on-neutral: #ffffff;
+  --ds-paddle: rgb(210 210 215 / 0.64);
+  --ds-scrim: rgb(232 232 237 / 0.4);
+  /* Color: chrome */
+  --ds-nav: rgb(255 255 255 / 0.8);
+  --ds-nav-text: rgb(0 0 0 / 0.8);
+  --ds-nav-text-hover: #000000;
+  --ds-hairline: rgb(0 0 0 / 0.16);
+  --ds-icon: rgb(0 0 0 / 0.64);
+  --ds-field: rgb(255 255 255 / 0.8);
+  --ds-field-error: #fff2f4;
+  --ds-legal: rgb(0 0 0 / 0.56);
+  /* Color: seasonal campaign, from the Store's holiday cards */
+  --ds-rose: #ffc1db;
+  --ds-sky: #b3ceea;
+  --ds-lilac: #c4b8eb;
+  --ds-mint: #9bceaa;
+  --ds-butter: #fae492;
+
+  /* Layout */
+  --ds-gap-tile: 12px;
+  --ds-gap-card: 20px;
+  --ds-globalnav: 44px;
+  --ds-localnav: 52px;
+  --ds-page: min(87.5%, 1260px);
+  --ds-hero-height: 692px;
+  --ds-promo-height: 580px;
+
+  /* Shape */
+  --ds-radius-control: 12px;
+  --ds-radius-card: 28px;
+  --ds-radius-pill: 980px;
+  --ds-shadow-card: 2px 4px 12px rgb(0 0 0 / 0.08);
+  --ds-shadow-lift: 2px 4px 16px rgb(0 0 0 / 0.16); /* inferred */
+
+  /* Motion */
+  --ds-ease: cubic-bezier(0, 0, 0.5, 1);
+  --ds-ease-nav: cubic-bezier(0.4, 0, 0.6, 1);
+  --ds-fast: 100ms;
+  --ds-base: 300ms;
+  --ds-nav: 320ms;
+  --ds-slide: 800ms;
+}
+
+/* True where SF Pro is the system font. */
+@supports (font: -apple-system-body) {
+  :root { --ds-fit: 0em; }
+}
+
+/* `data-theme` darkens one section, as on apple.com. `.dark` on <html> darkens the whole site. */
+[data-theme="dark"],
+.dark {
+  --ds-fill: #000000;
+  --ds-fill-secondary: #161617;
+  --ds-fill-tertiary: #1d1d1f;
+  --ds-fill-control: #333336;
+  --ds-border: #424245;
+  --ds-text: #f5f5f7;
+  --ds-text-secondary: #a1a1a6;
+  --ds-text-strong: #e8e8ed;
+  --ds-link: #2997ff;
+  --ds-warm: #ff9f5a;
+  --ds-neutral: #f5f5f7;
+  --ds-neutral-hover: #ffffff;
+  --ds-neutral-active: #e8e8ed;
+  --ds-on-neutral: #1d1d1f;
+  --ds-error: #ff6961;
+  --ds-success: #30d158;
+  --ds-paddle: rgb(66 66 69 / 0.72);
+  --ds-scrim: rgb(0 0 0 / 0.48);
+  --ds-nav: rgb(22 22 23 / 0.8);
+  --ds-nav-text: rgb(255 255 255 / 0.8);
+  --ds-nav-text-hover: #ffffff;
+  --ds-hairline: rgb(255 255 255 / 0.24);
+  --ds-icon: rgb(255 255 255 / 0.8);
+  --ds-field: rgb(255 255 255 / 0.06);
+  --ds-field-error: rgb(255 105 97 / 0.12);
+  --ds-legal: rgb(255 255 255 / 0.6);
+  color: var(--ds-text);
+}
+
+@media (max-width: 1068px) {
+  :root {
+    --ds-type-page: 600 4rem/1.0625 var(--ds-font); /* inferred */
+    --ds-type-hero: 600 3rem/1.0834 var(--ds-font);
+    --ds-type-section: 600 2.5rem/1.1 var(--ds-font); /* inferred */
+    --ds-type-tile: 600 2rem/1.125 var(--ds-font);
+    --ds-type-hero-sub: 400 1.5rem/1.1667 var(--ds-font);
+    --ds-type-lead: 400 1.1875rem/1.2105 var(--ds-font);
+    --ds-hero-height: 650px;
+    --ds-promo-height: 490px;
+  }
+}
+
+@media (max-width: 734px) {
+  :root {
+    --ds-type-page: 600 3rem/1.0834 var(--ds-font); /* inferred */
+    --ds-type-hero: 600 2rem/1.125 var(--ds-font);
+    --ds-type-section: 600 2rem/1.125 var(--ds-font); /* inferred */
+    --ds-type-hero-sub: 400 1.1875rem/1.2105 var(--ds-font);
+    --ds-hero-height: 500px;
+    --ds-promo-height: 500px;
+  }
+}
