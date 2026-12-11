@@ -122,6 +122,9 @@
 .contact__details { display: grid; gap: 20px; margin-top: 32px; }
 .contact form { display: grid; gap: 16px; }
 
+/* Not found */
+.lost { display: grid; place-content: center; justify-items: center; gap: 16px; min-height: 100svh; padding: 24px; text-align: center; }
+
 @media (max-width: 1068px) {
   .pf-section { padding-block: 104px; }
   .about, .contact { grid-template-columns: 1fr; }
