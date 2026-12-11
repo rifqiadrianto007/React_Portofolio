@@ -1,19 +1,31 @@
-import { ArrowUp } from "lucide-react";
+import { Footer as SiteFooter } from "@/design-system";
 
-export const Footer = () => {
-    return (
-        <footer className="w-screen py-8 px-4 bg-card border-t border-border relative left-1/2 right-1/2 -mx-[50vw]">
-            <div className="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
-                <p className="text-sm text-muted-foreground text-center sm:text-left">
-                    &copy; {new Date().getFullYear()} Rifqi Adrianto. All rights reserved.
-                </p>
-                <a
-                    href="#hero"
-                    className="p-2 rounded-full bg-primary/10 hover:bg-primary/20 text-primary transition-colors"
-                    aria-label="Back to top">
-                    <ArrowUp className="w-5 h-5" />
-                </a>
-            </div>
-        </footer>
-    );
-};
+const columns = [
+    {
+        title: "Explore",
+        links: [
+            { label: "About", href: "#about" },
+            { label: "Projects", href: "#projects" },
+            { label: "Experience", href: "#experience" },
+        ],
+    },
+    {
+        title: "Work",
+        links: [
+            { label: "GitHub", href: "https://github.com/rifqiadrianto007" },
+            { label: "LinkedIn", href: "https://www.linkedin.com/in/rifqiadrianto/" },
+        ],
+    },
+    {
+        title: "Elsewhere",
+        links: [
+            { label: "Instagram", href: "https://www.instagram.com/rifqi_adrianto/" },
+            { label: "YouTube", href: "https://www.youtube.com/@rifqi_adrianto1603" },
+            { label: "Blog", href: "https://rifqiadrianto.blogspot.com/" },
+        ],
+    },
+];
+
+export const Footer = () => (
+    <SiteFooter columns={columns} legal={`\u00a9 ${new Date().getFullYear()} Rifqi Adrianto. All rights reserved.`} />
+);
