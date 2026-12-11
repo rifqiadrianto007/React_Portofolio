@@ -1,4 +1,3 @@
-import { StarBackground } from "@/components/StarBackground";
 import { Navbar } from "@/components/Navbar";
 import { HeroSection } from "@/components/HeroSection";
 import { AboutSection } from "@/components/AboutSection";
@@ -10,15 +9,10 @@ import { ExperienceSection } from "@/components/ExperienceSection";
 
 export const Home = () => {
     return (
-        <div className="min-h-screen flex flex-col">
-            {/* Background Effects */}
-            <StarBackground />
-
-            {/* Navbar */}
+        <>
             <Navbar />
 
-            {/* Main Content */}
-            <main className="flex-1 bg-background text-foreground">
+            <main>
                 <HeroSection />
                 <AboutSection />
                 <SkillsSection />
@@ -27,8 +21,7 @@ export const Home = () => {
                 <ContactSection />
             </main>
 
-            {/* Footer - Outside main container */}
-            {/* <Footer /> */}
-        </div>
+            <Footer />
+        </>
     );
 };
