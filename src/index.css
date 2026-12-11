@@ -14,6 +14,28 @@
 }
 
 .dark { color-scheme: dark; }
+html:has(.dock) { scroll-padding: 0 0 96px; } /* keeps focused fields clear of the dock */
+.dock ~ .ds-footer { padding-bottom: 96px; }
+
+/* Dock: floating section icons. Dark in both themes, so it reads over any section. */
+.dock { --item: 48px; position: fixed; z-index: 30; inset: auto 0 calc(20px + env(safe-area-inset-bottom)); display: flex; justify-content: center; gap: 8px; pointer-events: none; }
+.dock__bar, .dock__theme { pointer-events: auto; border-radius: 999px; background: rgb(22 22 24 / 0.93); backdrop-filter: saturate(1.8) blur(20px); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1), inset 0 1px rgb(255 255 255 / 0.12), 0 12px 32px rgb(0 0 0 / 0.28); }
+.dark :is(.dock__bar, .dock__theme) { background: rgb(50 50 54 / 0.8); }
+.dock__bar { position: relative; display: flex; padding: 5px; }
+.dock__item { position: relative; display: grid; place-items: center; width: var(--item); height: var(--item); border-radius: 999px; color: rgb(255 255 255 / 0.64); transition: color 200ms; }
+.dock__theme { width: calc(var(--item) + 10px); height: calc(var(--item) + 10px); }
+.dock__item svg { width: 42%; height: 42%; stroke-width: 1.75; }
+.dock__item:is(:hover, [aria-current]) { color: #fff; }
+.dock .dock__item:focus-visible { outline: 2px solid #2997ff; outline-offset: -3px; }
+/* The light that slides to the current section */
+.dock__bar::before { content: ""; position: absolute; top: 5px; left: 5px; width: var(--item); height: var(--item); border-radius: 999px; background: radial-gradient(circle at 50% 115%, rgb(41 151 255 / 0.95), transparent 68%), rgb(255 255 255 / 0.14); transform: translateX(calc(var(--current) * 100%)); transition: transform 450ms cubic-bezier(0.2, 0, 0, 1); }
+/* Section name, on hover or keyboard focus only */
+.dock__item::after { content: attr(aria-label); position: absolute; bottom: calc(100% + 14px); padding: 7px 12px; border-radius: 10px; background: #1d1d1f; color: #f5f5f7; font: var(--ds-type-fine); white-space: nowrap; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.12); opacity: 0; pointer-events: none; transition: opacity 150ms; }
+.dock__item:focus-visible::after { opacity: 1; }
+@media (hover: hover) { .dock__item:hover::after { opacity: 1; } }
+@media (max-width: 734px) {
+  .dock { --item: min(44px, calc((100vw - 52px) / 7)); bottom: calc(12px + env(safe-area-inset-bottom)); }
+}
 
 /* Shared */
 .pf-wrap { width: var(--ds-page); margin-inline: auto; }
