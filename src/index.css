@@ -34,11 +34,18 @@
 .about dl > div:last-child { border-bottom: 1px solid var(--ds-border); }
 .about dd { margin-top: 6px; color: var(--ds-text-secondary); }
 
+/* Skills */
+.skills { display: grid; grid-template-columns: repeat(10, 1fr); gap: 36px 12px; }
+.skills li { display: grid; justify-items: center; gap: 14px; }
+.skills img { width: 48px; height: 48px; object-fit: contain; }
+
 @media (max-width: 1068px) {
   .pf-section { padding-block: 104px; }
   .about, .contact { grid-template-columns: 1fr; }
+  .skills { grid-template-columns: repeat(5, 1fr); }
 }
 @media (max-width: 734px) {
   .pf-section { padding-block: 80px; }
   .hero { min-height: min(560px, calc(100svh - 160px)); padding-block: 56px; }
+  .skills { grid-template-columns: repeat(3, 1fr); }
 }
