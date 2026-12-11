@@ -11,34 +11,18 @@ const skills = [
     { name: "Firebase", icon: "firebase.svg" },
 ];
 
-export const SkillsSection = () => {
-    return (
-        <section id="skills" className="relative px-4 py-24">
-            <div className="container mx-auto max-w-5xl">
-                <h2 className="mb-4 text-center text-3xl font-bold md:text-4xl">
-                    My <span className="text-primary">Skills</span>
-                </h2>
-
-                <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 md:grid-cols-5 md:gap-x-8 md:gap-y-12">
-                    {skills.map((skill) => (
-                        <div
-                            key={skill.name}
-                            className="group flex min-w-0 flex-col items-center gap-3 text-center"
-                        >
-                            <div className="flex h-24 w-24 items-center justify-center transition-transform duration-300 group-hover:-translate-y-1 sm:h-28 sm:w-28">
-                                <img
-                                    src={`/skills/${skill.icon}`}
-                                    alt={`${skill.name} logo`}
-                                    className="max-h-full max-w-full object-contain"
-                                />
-                            </div>
-                            <h3 className="text-sm font-medium text-muted-foreground transition-colors duration-300 group-hover:text-foreground sm:text-base">
-                                {skill.name}
-                            </h3>
-                        </div>
-                    ))}
-                </div>
-            </div>
-        </section>
-    );
-};
+export const SkillsSection = () => (
+    <section id="skills" className="pf-section">
+        <div className="pf-wrap">
+            <h2 className="ds-t-section" style={{ marginBottom: 64 }}>The tools I reach for.</h2>
+            <ul className="skills">
+                {skills.map((skill) => (
+                    <li key={skill.name} className="ds-t-caption">
+                        <img src={`/skills/${skill.icon}`} alt="" width="48" height="48" loading="lazy" />
+                        {skill.name}
+                    </li>
+                ))}
+            </ul>
+        </div>
+    </section>
+);
