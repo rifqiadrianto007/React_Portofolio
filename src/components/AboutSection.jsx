@@ -1,97 +1,53 @@
-import { Briefcase, Code, BrainCircuit } from "lucide-react";
+import { Button } from "@/design-system";
 
-export const AboutSection = () => {
-    return (
-        <section id="about" className="py-24 px-4 relative">
-            <div className="container mx-auto max-w-5xl">
-                <h2 className="text-3xl md:text-4xl font-bold mb-12 text-center">
-                    About <span className="text-primary"> Me</span>
-                </h2>
+const strengths = [
+    { title: "Web development", text: "Responsive, efficient websites built with modern frameworks." },
+    { title: "Project management", text: "Team projects led from first idea to finish, using agile methods." },
+    { title: "Machine learning", text: "Models trained and tested to power AI-based websites." },
+];
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-                    <div className="space-y-6">
-                        <h3 className="text-2xl font-semibold">
-                            Passionate Full Stack Web Developer
-                        </h3>
-
-                        <p className="text-muted-foreground">
-                            With over 2 years of experience in web development,
-                            I specialize in creating responsive, efficient web applications
-                            that are compatible with various needs and modern technologies.
-                        </p>
-
-                        <p className="text-muted-foreground">
-                            I am skilled at leading and creating efficient solutions to complex
-                            problems, and I continue to learn new technologies and techniques
-                            to stay competitive in the world of web development.
-                        </p>
-
-                        <div className="flex flex-col sm:flex-row gap-4 pt-4 justify-center">
-                            <a href="https://www.linkedin.com/in/rifqiadrianto/"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="cosmic-button">
-                                Get In Touch
-                            </a>
-
-                            <a
-                                href="https://drive.google.com/drive/folders/1GngMZy_JQKB-N6-l0eq7mrTDBKrwpqDc?usp=sharing" // linked to gdrive
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="px-6 py-2 rounded-full border border-primary text-primary hover:bg-primary/10 transition-colors duration-300">
-                                Download CV
-                            </a>
-                        </div>
-                    </div>
-
-                    <div className="grid grid-cols-1 gap-6">
-                        <div className="gradient-border p-6 card-hover">
-                            <div className="flex items-start gap-4">
-                                <div className="p-3 rounded-full bg-primary/10">
-                                    <Code className="h-6 w-6 text-primary" />
-                                </div>
-                                <div className="text-left">
-                                    <h4 className="font-semibold text-lg"> Web Development</h4>
-                                    <p className="text-muted-foreground">
-                                        Creating responsive and efficient websites with severals
-                                        modern frameworks.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                        <div className="gradient-border p-6 card-hover">
-                            <div className="flex items-start gap-4">
-                                <div className="p-3 rounded-full bg-primary/10">
-                                    <Briefcase className="h-6 w-6 text-primary" />
-                                </div>
-                                <div className="text-left">
-                                    <h4 className="font-semibold text-lg">Project Management</h4>
-                                    <p className="text-muted-foreground">
-                                        Leading team projects from conception to completion with agile
-                                        methodologies.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                        {/* ganti ke focus job lainnya */}
-                        <div className="gradient-border p-6 card-hover">
-                            <div className="flex items-start gap-4">
-                                <div className="p-3 rounded-full bg-primary/10">
-                                    <BrainCircuit className="h-6 w-6 text-primary" />
-                                </div>
-
-                                <div className="text-left">
-                                    <h4 className="font-semibold text-lg">Machine Learning</h4>
-                                    <p className="text-muted-foreground">
-                                        Training and testing data to develop websites that support
-                                        AI-based model.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+export const AboutSection = () => (
+    <section id="about" className="pf-section pf-section--grey">
+        <div className="pf-wrap about">
+            <div>
+                <h2 className="ds-t-section">Two years of shipping for the web.</h2>
+                <div className="about__body">
+                    <p>
+                        I specialize in responsive, efficient web applications that hold up across
+                        different needs and modern technologies.
+                    </p>
+                    <p>
+                        I like leading a team to a simple answer for a complex problem, and I keep
+                        learning new tools and techniques along the way.
+                    </p>
+                </div>
+                <div className="ds-actions">
+                    <Button
+                        size="lg"
+                        href="https://drive.google.com/drive/folders/1GngMZy_JQKB-N6-l0eq7mrTDBKrwpqDc?usp=sharing" // linked to gdrive
+                        target="_blank"
+                        rel="noopener noreferrer">
+                        Download CV
+                    </Button>
+                    <Button
+                        size="lg"
+                        variant="secondary"
+                        href="https://www.linkedin.com/in/rifqiadrianto/"
+                        target="_blank"
+                        rel="noopener noreferrer">
+                        LinkedIn
+                    </Button>
                 </div>
             </div>
-        </section>
-    );
-};
+
+            <dl>
+                {strengths.map((item) => (
+                    <div key={item.title}>
+                        <dt className="ds-t-title-sm">{item.title}</dt>
+                        <dd>{item.text}</dd>
+                    </div>
+                ))}
+            </dl>
+        </div>
+    </section>
+);
