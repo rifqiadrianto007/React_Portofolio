@@ -4,7 +4,6 @@ import { AboutSection } from "@/components/AboutSection";
 import { SkillsSection } from "@/components/SkillsSection";
 import { ProjectsSection } from "@/components/ProjectsSection";
 import { ContactSection } from "@/components/ContactSection";
-import { Footer } from "@/components/Footer";
 import { ExperienceSection } from "@/components/ExperienceSection";
 
 export const Home = () => {
@@ -20,8 +19,6 @@ export const Home = () => {
                 <ExperienceSection />
                 <ContactSection />
             </main>
-
-            <Footer />
         </>
     );
 };
