@@ -68,92 +68,21 @@ const highlights = [
     },
 ];
 
+// Only the mockup shows, so `alt` carries the name. `shape` crops it: tall for phone mockups,
+// square or wide for desktop ones. `focus` keeps the devices in frame when cropped.
 const more = [
-    {
-        title: "Schedulo",
-        description: "Campus activity scheduling, monitoring and information.",
-        image: "Schedulo",
-        tags: ["Laravel", "MySQL", "Tailwind CSS"],
-        githubUrl: `${GITHUB}/Schedulo`,
-    },
-    {
-        title: "BeriTAU",
-        description: "A news portal with filters for topic and release date.",
-        image: "beriTAU",
-        tags: ["Laravel", "Bootstrap"],
-        demoUrl: "https://beritauportal.vercel.app/",
-        githubUrl: `${GITHUB}/beriTAU_portal`,
-    },
-    {
-        title: "Weather App",
-        description: "Real-time weather updates and forecasts.",
-        image: "WeatherApp",
-        tags: ["React", "Tailwind CSS", "OpenWeather API"],
-        demoUrl: "https://kondisee.vercel.app/",
-        githubUrl: `${GITHUB}/Weather_App`,
-    },
-    {
-        title: "SehatIn",
-        description: "BMI, menstruation tracking, medication advice and nearby health facilities.",
-        image: "SehatIn",
-        tags: ["C#", "Python"],
-        githubUrl: `${GITHUB}/Sehat.In`,
-    },
-    {
-        title: "ReFind App",
-        description: "An Android app for reporting lost and found items on campus.",
-        image: "ReFindApp",
-        tags: ["React", "TypeScript", "Firebase"],
-        githubUrl: `${GITHUB}/ReFind-App.`,
-    },
-    {
-        title: "ReFind Website",
-        description: "The web version of campus lost and found.",
-        image: "ReFindWeb",
-        tags: ["HTML", "CSS", "MySQL"],
-        githubUrl: `${GITHUB}/ReFind`,
-    },
-    {
-        title: "SiBarang",
-        description: "Warehouse inventory with a record of goods in and out.",
-        image: "SiBarang",
-        tags: ["Laravel", "Tailwind CSS"],
-        githubUrl: `${GITHUB}/SiBarang_Web`,
-    },
-    {
-        title: "Books Author",
-        description: "A library catalog with borrowing history.",
-        image: "BooksAuthor",
-        tags: ["Laravel", "Tailwind CSS", "MySQL"],
-        githubUrl: `${GITHUB}/BooksAuthor`,
-    },
-    {
-        title: "Epic Games Clone",
-        description: "A practice rebuild of the store, with catalog and checkout.",
-        image: "EpicGames",
-        tags: ["HTML", "Tailwind CSS"],
-        githubUrl: `${GITHUB}/EpicGames.Clone`,
-    },
-    {
-        title: "Queue System",
-        description: "Orders a café queue by membership, order type and size.",
-        image: "HEAP",
-        tags: ["Laravel", "Python"],
-        githubUrl: `${GITHUB}/Sistem-Antrean-HEAP`,
-    },
-    {
-        title: "Memorize Puzzle",
-        description: "A memory matching game.",
-        image: "MemorizeGame",
-        tags: ["Python", "Pygame"],
-        githubUrl: `${GITHUB}/Memoryze-Table-Game`,
-    },
-    {
-        title: "Academic Predictor",
-        description: "Predicts graduation from grades, activities and attendance.",
-        image: "academic",
-        tags: ["Laravel", "Python", "Matplotlib"],
-    },
+    { title: "Schedulo", alt: "campus activity scheduling", image: "Schedulo", shape: "square", focus: "78%" },
+    { title: "BeriTAU", alt: "news portal", image: "beriTAU", shape: "wide" },
+    { title: "Weather App", alt: "real-time weather forecasts", image: "WeatherApp", shape: "tall", focus: "62%" },
+    { title: "SehatIn", alt: "health tracking and nearby facilities", image: "SehatIn", shape: "square", focus: "80%" },
+    { title: "ReFind App", alt: "campus lost and found on Android", image: "ReFindApp", shape: "tall", focus: "76%" },
+    { title: "ReFind Website", alt: "campus lost and found on the web", image: "ReFindWeb", shape: "wide" },
+    { title: "SiBarang", alt: "warehouse inventory", image: "SiBarang", shape: "square", focus: "76%" },
+    { title: "Books Author", alt: "library catalog", image: "BooksAuthor", shape: "wide" },
+    { title: "Epic Games Clone", alt: "store practice rebuild", image: "EpicGames", shape: "tall", focus: "78%" },
+    { title: "Queue System", alt: "café queue ordering", image: "HEAP", shape: "wide" },
+    { title: "Memorize Puzzle", alt: "memory matching game", image: "MemorizeGame", shape: "square", focus: "74%" },
+    { title: "Academic Predictor", alt: "graduation prediction", image: "academic", shape: "wide" },
 ];
 
 const external = { target: "_blank", rel: "noopener noreferrer" };
@@ -188,6 +117,21 @@ const Highlight = ({ project }) => {
     );
 };
 
+const Mockup = ({ project }) => {
+    const film = useHoverFilm();
+    return (
+        <li
+            className={`mockup mockup--${project.shape}`}
+            style={project.focus && { "--focus": project.focus }}
+            data-playing={film.playing || undefined}
+            onMouseEnter={film.play}
+            onMouseLeave={film.stop}>
+            <img src={`/projects/${project.image}.webp`} alt={`${project.title}: ${project.alt}`} width="1920" height="1080" loading="lazy" />
+            <video className="card-film" src={filmSrc(project.image)} {...film.videoProps} />
+        </li>
+    );
+};
+
 export const ProjectsSection = () => (
     <section id="projects">
         <div className="launch">
@@ -216,17 +160,8 @@ export const ProjectsSection = () => (
                 second="Coursework, experiments and practice."
                 action={<TextLink href={GITHUB} {...external}>All code on GitHub</TextLink>}
             />
-            <ul className="more">
-                {more.map((project) => (
-                    <li key={project.title}>
-                        <img src={`/projects/thumbs/${project.image}.webp`} alt="" width="112" height="84" loading="lazy" />
-                        <div>
-                            <h3 className="ds-t-label">{project.title}</h3>
-                            <p className="ds-t-caption">{project.description} {project.tags.join(", ")}.</p>
-                            <div className="ds-actions ds-t-caption"><ProjectLinks {...project} /></div>
-                        </div>
-                    </li>
-                ))}
+            <ul className="mockups">
+                {more.map((project) => <Mockup key={project.title} project={project} />)}
             </ul>
         </div>
     </section>
