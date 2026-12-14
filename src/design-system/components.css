@@ -31,27 +31,23 @@ h1, h2, h3, h4 { text-wrap: balance; }
 .ds-t-fine { font: var(--ds-type-fine); letter-spacing: var(--ds-track-fine); }
 
 /* Button */
-.ds-button { display: inline-block; min-width: 60px; padding: 8px 15px; border: 1px solid transparent; border-radius: var(--ds-radius-pill); background: var(--ds-blue); color: #fff; font: 400 0.875rem/1.2857 var(--ds-font); letter-spacing: -0.224px; text-align: center; text-decoration: none; white-space: nowrap; }
-.ds-button:hover { background: var(--ds-blue-hover); }
-.ds-button:active { background: var(--ds-blue-active); }
+/* Every button is a clear outline in the text color (white in dark mode) that fills solid on hover. */
+.ds-button { display: inline-block; min-width: 60px; padding: 8px 15px; border: 1px solid var(--ds-text); border-radius: var(--ds-radius-pill); background: transparent; color: var(--ds-text); font: 400 0.875rem/1.2857 var(--ds-font); letter-spacing: -0.224px; text-align: center; text-decoration: none; white-space: nowrap; transition: background-color var(--ds-base) var(--ds-ease), color var(--ds-base) var(--ds-ease); }
+.ds-button:hover { background: var(--ds-text); color: var(--ds-fill); }
+.ds-button:active { opacity: 0.85; }
 .ds-button:disabled { opacity: 0.42; pointer-events: none; }
 .ds-button--sm { min-width: 45px; padding: 4px 11px; font-size: 0.75rem; line-height: 1.3333; letter-spacing: -0.12px; }
 .ds-button--lg { min-width: 70px; padding: 11px 21px; font-size: 1.0625rem; line-height: 1.1765; letter-spacing: -0.374px; }
-.ds-button--secondary { background: transparent; border-color: var(--ds-link); color: var(--ds-link); }
-.ds-button--secondary:is(:hover, :active) { border-color: transparent; color: #fff; }
-.ds-button--neutral { background: var(--ds-neutral); color: var(--ds-on-neutral); }
-.ds-button--neutral:hover { background: var(--ds-neutral-hover); }
-.ds-button--neutral:active { background: var(--ds-neutral-active); }
 .ds-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
 
 /* Link */
-.ds-link { color: var(--ds-link); text-decoration: none; }
-.ds-link:hover { text-decoration: underline; }
+.ds-link { color: var(--ds-text); text-decoration: underline; text-decoration-color: var(--ds-border-control); text-underline-offset: 0.22em; transition: text-decoration-color var(--ds-base) var(--ds-ease); }
+.ds-link:hover { text-decoration-color: currentColor; }
 .ds-link svg { display: inline; width: 0.8em; height: 0.8em; margin-left: 0.15em; vertical-align: -0.04em; }
 
 /* Icon button */
-.ds-icon-button { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--ds-fill-control); color: var(--ds-icon); transition: background-color var(--ds-fast) linear, opacity var(--ds-fast) linear; }
-.ds-icon-button:hover { background: var(--ds-border); }
+.ds-icon-button { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border: 1px solid var(--ds-text); border-radius: 50%; background: transparent; color: var(--ds-text); transition: background-color var(--ds-base) var(--ds-ease), color var(--ds-base) var(--ds-ease), opacity var(--ds-fast) linear; }
+.ds-icon-button:not(:disabled):hover { background: var(--ds-text); color: var(--ds-fill); }
 .ds-icon-button:disabled { opacity: 0.42; cursor: default; }
 .ds-icon-button svg { width: 18px; height: 18px; stroke-width: 2.5; }
 
@@ -112,7 +108,6 @@ h1, h2, h3, h4 { text-wrap: balance; }
 .ds-shelf__track { --bleed: max(6.25%, (100% - 1260px) / 2); display: flex; gap: var(--ds-gap-card); overflow-x: auto; padding: 8px var(--bleed) 24px; scroll-padding-inline: var(--bleed); scroll-snap-type: x mandatory; scrollbar-width: none; }
 .ds-shelf__track > * { flex: none; scroll-snap-align: start; }
 .ds-shelf__paddles { display: flex; justify-content: end; gap: 18px; width: var(--ds-page); margin: auto; }
-.ds-shelf__paddles .ds-icon-button { background: var(--ds-paddle); }
 
 /* Card */
 .ds-card { position: relative; display: flex; flex-direction: column; overflow: hidden; border-radius: var(--ds-radius-card); background: var(--card-color, var(--ds-fill)); box-shadow: var(--ds-shadow-card); color: var(--ds-text); text-decoration: none; text-align: left; transition: box-shadow var(--ds-base) var(--ds-ease), transform var(--ds-base) var(--ds-ease); }
