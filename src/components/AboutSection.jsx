@@ -10,15 +10,17 @@ export const AboutSection = () => (
     <section id="about" className="pf-section pf-section--grey">
         <div className="pf-wrap about">
             <div>
-                <h2 className="ds-t-section">Two years of shipping for the web.</h2>
+                <h2 className="ds-t-section">Hard work yields simple websites.</h2>
                 <div className="about__body">
                     <p>
-                        I specialize in responsive, efficient web applications that hold up across
-                        different needs and modern technologies.
+                        Every site I ship is held to a professional standard: it looks right on any device,
+                        loads fast, and stays reliable long after launch. Quality isn't a last step. It's how
+                        the work gets done from the first commit.
                     </p>
                     <p>
-                        I like leading a team to a simple answer for a complex problem, and I keep
-                        learning new tools and techniques along the way.
+                        I also bring the skills that make a project run smoothly. I listen first, explain
+                        decisions in plain language, take ownership when things get hard, and keep learning
+                        along the way.
                     </p>
                 </div>
                 <div className="ds-actions">
@@ -31,7 +33,6 @@ export const AboutSection = () => (
                     </Button>
                     <Button
                         size="lg"
-                        variant="secondary"
                         href="https://www.linkedin.com/in/rifqiadrianto/"
                         target="_blank"
                         rel="noopener noreferrer">
