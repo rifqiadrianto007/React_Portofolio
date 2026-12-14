@@ -1,5 +1,8 @@
+import { useState } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button, Badge, SectionHeader, TextLink } from "@/design-system";
 import { ProductStage } from "./ProductStage";
+import { PromoFilm } from "./PromoFilm";
 import { filmSrc, useHoverFilm } from "@/hooks/use-hover-film";
 
 const GITHUB = "https://github.com/rifqiadrianto007";
@@ -10,6 +13,7 @@ const latest = {
     description:
         "A cashier and finance system for an onion and garlic shop, built with React, TypeScript and a Laravel API.",
     githubUrl: `${GITHUB}/UI_System_POS_Bawang`,
+    film: "POSBawang",
 };
 
 // `size` sets the tile width; `crop` is how the screen sits in it.
@@ -94,6 +98,37 @@ const ProjectLinks = ({ title, demoUrl, githubUrl }) => (
     </>
 );
 
+const SLIDES = ["Interactive model", "Promo film"];
+
+const LatestShowcase = () => {
+    const [slide, setSlide] = useState(0);
+    const go = (step) => setSlide((slide + step + SLIDES.length) % SLIDES.length);
+    const at = (step) => SLIDES[(slide + step + SLIDES.length) % SLIDES.length].toLowerCase();
+
+    return (
+        <div className="showcase">
+            <div className="showcase__slides">
+                <div className="showcase__slide" inert={slide !== 0}><ProductStage /></div>
+                <div className="showcase__slide" inert={slide !== 1}>
+                    <PromoFilm
+                        src={filmSrc(latest.film)}
+                        poster={`/projects/${latest.film}.webp`}
+                        label={`${latest.title} promo film`}
+                        active={slide === 1}
+                    />
+                </div>
+            </div>
+            <button type="button" className="showcase__arrow showcase__arrow--prev" aria-label={`Show ${at(-1)}`} onClick={() => go(-1)}>
+                <ChevronLeft aria-hidden="true" />
+            </button>
+            <button type="button" className="showcase__arrow showcase__arrow--next" aria-label={`Show ${at(1)}`} onClick={() => go(1)}>
+                <ChevronRight aria-hidden="true" />
+            </button>
+            <p className="ds-hidden" aria-live="polite">{SLIDES[slide]}</p>
+        </div>
+    );
+};
+
 // The film fills the card once the visitor points at the mockup, and fades away when they leave the card.
 const Highlight = ({ project }) => {
     const film = useHoverFilm();
@@ -144,7 +179,7 @@ export const ProjectsSection = () => (
                     <Button size="lg" href={latest.githubUrl} {...external}>View code</Button>
                 </div>
             </div>
-            <ProductStage />
+            <LatestShowcase />
         </div>
 
         <div className="pf-section pf-wrap">
