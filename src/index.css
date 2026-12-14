@@ -135,7 +135,8 @@ html:has(.dock) { scroll-padding: 0 0 96px; } /* keeps focused fields clear of t
 /* Experience */
 .award { display: flex; flex-direction: column; width: min(400px, 80vw); }
 .award__frame { display: grid; place-items: center; height: 300px; padding: 22px; border-radius: var(--ds-radius-card); background: var(--ds-fill); box-shadow: var(--ds-shadow-card); }
-.award__frame img { max-width: 100%; max-height: 256px; border-radius: 6px; box-shadow: 0 2px 10px rgb(0 0 0 / 0.14); }
+.award__frame img { max-width: 100%; max-height: 256px; border-radius: 6px; box-shadow: 0 2px 10px rgb(0 0 0 / 0.14); filter: grayscale(1); transition: filter 500ms var(--ds-ease); }
+.award:hover .award__frame img { filter: none; }
 .award h3 { margin: 22px 8px 4px; }
 .award p { margin-inline: 8px; color: var(--ds-text-secondary); }
 
