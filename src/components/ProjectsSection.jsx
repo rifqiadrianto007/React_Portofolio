@@ -1,5 +1,6 @@
 import { Button, Badge, SectionHeader, TextLink } from "@/design-system";
 import { ProductStage } from "./ProductStage";
+import { filmSrc, useHoverFilm } from "@/hooks/use-hover-film";
 
 const GITHUB = "https://github.com/rifqiadrianto007";
 
@@ -19,6 +20,7 @@ const highlights = [
         description: "Inventory and employee management for RSD Balung, a regional public hospital.",
         tags: ["Laravel", "REST API", "React"],
         image: "/projects/screens/SIMBA.webp",
+        film: "SIMBA",
         dimensions: [665, 493],
         alt: "SIMBA single sign-on page for RSD Balung",
         size: "wide",
@@ -31,6 +33,7 @@ const highlights = [
         description: "Restores and smooths images with a GAN-based machine learning model.",
         tags: ["Laravel", "Python", "GAN"],
         image: "/projects/screens/SIRECA.webp",
+        film: "SIRECA",
         dimensions: [663, 258],
         alt: "SIRECA upload form with a smoothing slider",
         size: "narrow",
@@ -42,6 +45,7 @@ const highlights = [
         description: "Counts chickens and checks their health from a photo.",
         tags: ["Laravel", "Tailwind CSS", "Python"],
         image: "/projects/screens/SiCekam.webp",
+        film: "SiCekam",
         dimensions: [664, 266],
         alt: "SiCekam home page for monitoring a chicken farm",
         size: "narrow",
@@ -54,6 +58,7 @@ const highlights = [
         description: "A portfolio site for an energy engineer's skills and projects.",
         tags: ["Next.js", "Tailwind CSS", "Framer Motion"],
         image: "/projects/screens/PersonalWeb.webp",
+        film: "PersonalWeb",
         dimensions: [666, 270],
         alt: "Home page of an energy engineer's portfolio",
         size: "wide",
@@ -160,6 +165,29 @@ const ProjectLinks = ({ title, demoUrl, githubUrl }) => (
     </>
 );
 
+// The film fills the card once the visitor points at the mockup, and fades away when they leave the card.
+const Highlight = ({ project }) => {
+    const film = useHoverFilm();
+    return (
+        <article
+            className={`highlight highlight--${project.size} highlight--${project.crop ?? "top"}`}
+            data-playing={film.playing || undefined}
+            onMouseLeave={film.stop}>
+            <div className="highlight__copy">
+                <Badge>{project.badge}</Badge>
+                <h3 className="ds-t-title">{project.title}</h3>
+                <p>{project.description}</p>
+                <p className="ds-t-caption pf-muted">{project.tags.join(", ")}</p>
+                <div className="ds-actions"><ProjectLinks {...project} /></div>
+            </div>
+            <div className="highlight__device" onMouseEnter={film.play}>
+                <img src={project.image} alt={project.alt} width={project.dimensions[0]} height={project.dimensions[1]} loading="lazy" />
+            </div>
+            <video className="card-film" src={filmSrc(project.film)} {...film.videoProps} />
+        </article>
+    );
+};
+
 export const ProjectsSection = () => (
     <section id="projects">
         <div className="launch">
@@ -178,22 +206,7 @@ export const ProjectsSection = () => (
         <div className="pf-section pf-wrap">
             <SectionHeader title="More work worth seeing." />
             <div className="highlights">
-                {highlights.map((project) => (
-                    <article
-                        key={project.title}
-                        className={`highlight highlight--${project.size} highlight--${project.crop ?? "top"}`}>
-                        <div className="highlight__copy">
-                            <Badge>{project.badge}</Badge>
-                            <h3 className="ds-t-title">{project.title}</h3>
-                            <p>{project.description}</p>
-                            <p className="ds-t-caption pf-muted">{project.tags.join(", ")}</p>
-                            <div className="ds-actions"><ProjectLinks {...project} /></div>
-                        </div>
-                        <div className="highlight__device">
-                            <img src={project.image} alt={project.alt} width={project.dimensions[0]} height={project.dimensions[1]} loading="lazy" />
-                        </div>
-                    </article>
-                ))}
+                {highlights.map((project) => <Highlight key={project.title} project={project} />)}
             </div>
         </div>
 
