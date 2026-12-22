@@ -6,7 +6,10 @@ const prefersStill = () => matchMedia("(prefers-reduced-motion: reduce)").matche
 // The featured film: tilts up into place when its slide opens, plays while on screen, glows with its own colors.
 export const PromoFilm = ({ src, poster, label, active }) => {
     const box = useRef(null);
-    const [paused, setPaused] = useState(prefersStill);
+    const [paused, setPaused] = useState(false);
+
+    // Read after mount: the prerendered HTML can't know the visitor's motion setting.
+    useEffect(() => setPaused(prefersStill()), []);
 
     useEffect(() => {
         const videos = box.current.querySelectorAll("video");

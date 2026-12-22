@@ -4,14 +4,77 @@
 <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="/icon.png" />
-    <link rel="canonical" href="https://rifqiadrianto.dev/" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <script>
         // Set the theme before first paint
         const theme = localStorage.getItem("theme") ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
         document.documentElement.classList.toggle("dark", theme === "dark");
     </script>
-    <title>Rifqi Adrianto</title>
+    <!-- identity:start -->
+    <title>Rifqi Adrianto | Full-stack developer</title>
+    <meta name="description" content="Rifqi Adrianto is a full-stack developer in Jember, East Java, Indonesia. See web apps built with React and Laravel, including SIMBA, SIRECA and POS Bawang." />
+    <link rel="canonical" href="https://rifqiadrianto.dev/" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="Rifqi Adrianto" />
+    <meta property="og:title" content="Rifqi Adrianto | Full-stack developer" />
+    <meta property="og:description" content="Rifqi Adrianto is a full-stack developer in Jember, East Java, Indonesia. See web apps built with React and Laravel, including SIMBA, SIRECA and POS Bawang." />
+    <meta property="og:url" content="https://rifqiadrianto.dev/" />
+    <!-- Keep these facts in step with what the page itself says. -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebSite",
+                "@id": "https://rifqiadrianto.dev/#website",
+                "url": "https://rifqiadrianto.dev/",
+                "name": "Rifqi Adrianto",
+                "inLanguage": "en"
+            },
+            {
+                "@type": "ProfilePage",
+                "@id": "https://rifqiadrianto.dev/#page",
+                "url": "https://rifqiadrianto.dev/",
+                "name": "Rifqi Adrianto",
+                "isPartOf": {
+                    "@id": "https://rifqiadrianto.dev/#website"
+                },
+                "mainEntity": {
+                    "@id": "https://rifqiadrianto.dev/#person"
+                }
+            },
+            {
+                "@type": "Person",
+                "@id": "https://rifqiadrianto.dev/#person",
+                "name": "Rifqi Adrianto",
+                "givenName": "Rifqi",
+                "familyName": "Adrianto",
+                "url": "https://rifqiadrianto.dev/",
+                "description": "Full-stack developer who turns real business problems into fast, dependable web apps, with machine learning where it adds value.",
+                "homeLocation": {
+                    "@type": "Place",
+                    "name": "Jember, East Java, Indonesia"
+                },
+                "knowsAbout": [
+                    "Web development",
+                    "Machine learning",
+                    "Project management",
+                    "React",
+                    "Laravel",
+                    "Python"
+                ],
+                "sameAs": [
+                    "https://www.linkedin.com/in/rifqiadrianto/",
+                    "https://github.com/rifqiadrianto007",
+                    "https://www.instagram.com/rifqi_adrianto/",
+                    "https://www.youtube.com/@rifqi_adrianto1603",
+                    "https://rifqiadrianto.blogspot.com/"
+                ]
+            }
+        ]
+    }
+    </script>
+    <!-- identity:end -->
 </head>
 
 <body>
