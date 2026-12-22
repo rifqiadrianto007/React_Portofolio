@@ -1,4 +1,4 @@
-# Portofolio Web — Rifqi Adrianto / rifqiadrianto007
+<img width="422" height="215" alt="image" src="https://github.com/user-attachments/assets/d03ace1c-6514-47e3-b3ff-0975cb0a2a8d" /># Portofolio Web — Rifqi Adrianto / rifqiadrianto007
 
 Selamat datang di portofolio web pribadi saya! 🌐  
 Dibuat dengan React + Vite + TailwindCSS, ini adalah showcase dari project, skill, dan karya yang ingin saya bagikan.
@@ -43,14 +43,14 @@ npm run build
 ````
 
 ## &#x20;Quick Preview
-[https://rifqiadrianto.web.id/](https://rifqiadrianto.web.id/)
+[[https://rifqiadrianto.dev/](https://rifqiadrianto.dev/)]
 
 ## Tentang Saya
 
 Hi, saya Rifqi Adrianto (username GitHub: `rifqiadrianto007`).
 Saya seorang Developer yang suka bikin aplikasi web ringan dengan tampilan modern dan performa tinggi. Scroll aja di project saya, dan jangan sungkan untuk reach out kalau ada pertanyaan!
 
-* **Email:** [rifqiadrianto55@gmail.com](mailto:rifqiadrianto@gmail.com)
+* **Email:** [rifqiadrianto55@gmail.com](mailto:rifqiadrianto55@gmail.com)
 * **LinkedIn:** [linkedin.com/in/rifqiadrianto](https://www.linkedin.com/in/rifqiadrianto/)
 * **Instagram:** @rifqi_adrianto
 
