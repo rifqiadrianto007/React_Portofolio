@@ -1,9 +1,12 @@
 import { Moon, Sun } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 // index.html sets the initial class before first paint, so the page never flashes the wrong theme.
 export const ThemeToggle = () => {
-    const [isDarkMode, setIsDarkMode] = useState(() => document.documentElement.classList.contains("dark"));
+    const [isDarkMode, setIsDarkMode] = useState(false);
+
+    // Read after mount: the prerendered HTML can't know the visitor's theme.
+    useEffect(() => setIsDarkMode(document.documentElement.classList.contains("dark")), []);
 
     const toggleTheme = () => {
         const next = !isDarkMode;
