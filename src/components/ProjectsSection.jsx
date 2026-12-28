@@ -77,6 +77,7 @@ const highlights = [
 const more = [
     { title: "Schedulo", alt: "campus activity scheduling", image: "Schedulo", shape: "square", focus: "78%" },
     { title: "BeriTAU", alt: "news portal", image: "beriTAU", shape: "wide" },
+    { title: "SIRECA", alt: "GAN-based image restoration", image: "SIRECA", shape: "square", focus: "97%" },
     { title: "Weather App", alt: "real-time weather forecasts", image: "WeatherApp", shape: "tall", focus: "62%" },
     { title: "SehatIn", alt: "health tracking and nearby facilities", image: "SehatIn", shape: "square", focus: "80%" },
     { title: "ReFind App", alt: "campus lost and found on Android", image: "ReFindApp", shape: "tall", focus: "76%" },
